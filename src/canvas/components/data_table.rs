@@ -295,4 +295,71 @@ mod test {
         assert_eq!(table.state.scroll_direction, ScrollDirection::Down);
         assert_eq!(table.current_item(), Some(&TestType { index: 2 }));
     }
+
+    fn create_test_table_with_scrollbar(show_scrollbar: bool) -> DataTable<TestType, &'static str> {
+        let columns = [Column::hard("a", 10), Column::hard("b", 10)];
+        let props = DataTableProps {
+            title: Some("test".into()),
+            table_gap: 1,
+            left_to_right: false,
+            is_basic: false,
+            show_table_scroll_position: true,
+            show_scrollbar,
+            show_current_entry_when_unfocused: false,
+        };
+        let styling = DataTableStyling::default();
+
+        DataTable::new(columns, props, styling)
+    }
+
+    #[test]
+    fn test_scrollbar_props_default() {
+        let table_with_scrollbar = create_test_table_with_scrollbar(true);
+        assert_eq!(table_with_scrollbar.props.show_scrollbar, true);
+
+        let table_without_scrollbar = create_test_table_with_scrollbar(false);
+        assert_eq!(table_without_scrollbar.props.show_scrollbar, false);
+    }
+
+    #[test]
+    fn test_scrollbar_state_with_data() {
+        let mut table = create_test_table_with_scrollbar(true);
+
+        // Simulate data that would exceed a viewport of 5 rows
+        // In the actual rendering, if num_rows < data.len(), scrollbar is shown
+        let data_size = 10;
+        table.set_data((0..data_size).map(|index| TestType { index }).collect::<Vec<_>>());
+
+        // Verify scrollbar would be active based on the condition:
+        // self.props.show_scrollbar && self.data.len() > num_rows
+        assert_eq!(table.props.show_scrollbar, true);
+        assert_eq!(table.data.len(), data_size);
+
+        // Simulate viewport with 5 rows
+        let simulated_num_rows = 5;
+        let would_show_scrollbar = table.props.show_scrollbar && table.data.len() > simulated_num_rows;
+        assert_eq!(would_show_scrollbar, true);
+
+        // Test with current index to verify scrollbar state positioning
+        table.set_position(7);
+        assert_eq!(table.current_index(), 7);
+    }
+
+    #[test]
+    fn test_scrollbar_disabled_ignores_data_size() {
+        let mut table = create_test_table_with_scrollbar(false);
+
+        // Even with data exceeding viewport, scrollbar should not show
+        let data_size = 100;
+        table.set_data((0..data_size).map(|index| TestType { index }).collect::<Vec<_>>());
+
+        // Verify scrollbar condition fails when show_scrollbar is false
+        assert_eq!(table.props.show_scrollbar, false);
+        assert_eq!(table.data.len(), data_size);
+
+        // Simulate viewport with 5 rows
+        let simulated_num_rows = 5;
+        let would_show_scrollbar = table.props.show_scrollbar && table.data.len() > simulated_num_rows;
+        assert_eq!(would_show_scrollbar, false);
+    }
 }

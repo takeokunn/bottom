@@ -178,3 +178,12 @@ fn test_help() {
     btm_command(&["--help"]).assert().success();
     btm_command(&["-h"]).assert().success();
 }
+
+#[test]
+fn test_invalid_enable_scrollbar_value() {
+    // Test that --enable_scrollbar doesn't accept a value (it's a flag, not an option)
+    no_cfg_btm_command()
+        .args(["--enable_scrollbar=invalid"])
+        .assert()
+        .failure();
+}

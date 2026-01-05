@@ -195,3 +195,18 @@ fn test_proc_columns() {
 fn test_linux_only() {
     run_and_kill(&["-C", "./tests/valid_configs/os_specific/linux.toml"]);
 }
+
+#[test]
+fn test_enable_scrollbar_config() {
+    run_and_kill(&["-C", "./tests/valid_configs/enable_scrollbar.toml"]);
+}
+
+#[test]
+fn test_enable_scrollbar_flag() {
+    run_and_kill(&["--enable_scrollbar"]);
+}
+
+#[test]
+fn test_enable_scrollbar_alias() {
+    run_and_kill(&["--enable-scrollbar"]);
+}
