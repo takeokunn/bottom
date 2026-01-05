@@ -24,6 +24,8 @@ see information on these options by running `btm -h`, or run `btm --help` to dis
 | `--retention <TIME>`                | How far back data will be stored up to.                    |
 | `--show_table_scroll_position`      | Shows the list scroll position tracker in the widget title |
 |                                     | for table widgets.                                         |
+| `--enable_scrollbar`                | Shows scrollbars on table widgets when content exceeds the |
+|                                     | viewport.                                                  |
 | `-d`, `--time_delta <TIME>`         | The amount of time changed upon zooming.                   |
 
 ## Process Options

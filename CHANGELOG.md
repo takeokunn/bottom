@@ -22,6 +22,11 @@ That said, these are more guidelines rather than hard rules, though the project 
 
 ## [0.12.3]/[0.13.0] - Unreleased
 
+### Features
+
+- [#1555](https://github.com/ClementTsang/bottom/issues/1555): Add optional scrollbars to table widgets via
+  `--enable_scrollbar` flag or `enable_scrollbar` config option.
+
 ### Bug Fixes
 
 - [#1943](https://github.com/ClementTsang/bottom/pull/1943): Fix a crash caused by multi-byte UTF8 chars in process names.
