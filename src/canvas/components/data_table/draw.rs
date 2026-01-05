@@ -8,7 +8,7 @@ use tui::{
     Frame,
     layout::{Constraint, Direction, Layout, Rect},
     text::{Line, Span, Text},
-    widgets::{Block, Cell, Row, Table},
+    widgets::{Block, Cell, Row, Scrollbar, ScrollbarOrientation, ScrollbarState, Table},
 };
 
 use super::{
@@ -266,6 +266,26 @@ where
 
                 let table_state = &mut self.state.table_state;
                 f.render_stateful_widget(widget, margined_draw_loc, table_state);
+
+                // Render scrollbar if enabled and content exceeds viewport
+                let num_rows =
+                    usize::from(inner_height.saturating_sub(table_gap + header_height));
+                if self.props.show_scrollbar && self.data.len() > num_rows {
+                    let scrollbar_area = Rect {
+                        x: self.state.inner_rect.x + self.state.inner_rect.width.saturating_sub(1),
+                        y: self.state.inner_rect.y,
+                        width: 1,
+                        height: self.state.inner_rect.height,
+                    };
+
+                    let mut scrollbar_state = ScrollbarState::new(self.data.len())
+                        .position(self.state.current_index);
+
+                    let scrollbar = Scrollbar::new(ScrollbarOrientation::VerticalRight)
+                        .style(self.styling.scrollbar_style);
+
+                    f.render_stateful_widget(scrollbar, scrollbar_area, &mut scrollbar_state);
+                }
             } else {
                 let table = Table::new(
                     once(Row::new(Text::raw("No data"))),
