@@ -303,6 +303,7 @@ impl DiskTableWidget {
                 left_to_right: true,
                 is_basic: config.use_basic_mode,
                 show_table_scroll_position: config.show_table_scroll_position,
+                show_scrollbar: config.enable_scrollbar,
                 show_current_entry_when_unfocused: false,
             },
             sort_index: 0,

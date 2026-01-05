@@ -144,6 +144,7 @@ impl CpuWidgetState {
             left_to_right: false,
             is_basic: false,
             show_table_scroll_position: false, // TODO: Should this be possible?
+            show_scrollbar: false, // CPU legend doesn't need scrollbar
             show_current_entry_when_unfocused: true,
         };
 
