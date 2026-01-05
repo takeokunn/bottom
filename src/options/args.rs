@@ -277,6 +277,14 @@ pub struct GeneralArgs {
     pub show_table_scroll_position: bool,
 
     #[arg(
+        long,
+        action = ArgAction::SetTrue,
+        help = "Shows scrollbars on table widgets when content exceeds the viewport.",
+        alias = "enable-scrollbar"
+    )]
+    pub enable_scrollbar: bool,
+
+    #[arg(
         short = 'd',
         long,
         value_name = "TIME",
